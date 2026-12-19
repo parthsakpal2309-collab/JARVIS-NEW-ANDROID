@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#030914;color:#eaf8ff;
+font-family:Arial,sans-serif;text-align:center;
+min-height:100vh;display:flex;flex-direction:column;
+align-items:center;justify-content:center;padding:24px;
+}
+h1{color:#25baff;letter-spacing:8px}
+#status{color:#80cfff;margin:20px}
+#orb{
+width:210px;height:210px;border-radius:50%;
+border:3px solid #18baff;
+box-shadow:0 0 25px #009dff,inset 0 0 30px #007bff;
+display:grid;place-items:center;margin:30px auto;
+font-size:25px;color:#65d5ff;
+animation:pulse 2s infinite;
+}
+@keyframes pulse{
+50%{box-shadow:0 0 55px #00aaff,inset 0 0 45px #007bff}
+}
+button,select{
+background:#087ebd;color:white;border:0;
+border-radius:12px;padding:15px 22px;
+margin:7px;font-size:16px;
+}
+#output{
+margin-top:20px;max-width:450px;line-height:1.6;
+overflow-wrap:anywhere;
+}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S.</h1>
+<div>PERSONAL AI ASSISTANT</div>
+<div id="orb">JARVIS</div>
+<div id="status">SYSTEM ONLINE</div>
+<select id="lang">
+<option value="en-US">English</option>
+<option value="hi-IN">Hindi</option>
+<option value="mr-IN">Marathi</option>
+</select>
+<br>
+<button onclick="listen()">🎙 TALK TO JARVIS</button>
+<button onclick="speak('Hello! I am JARVIS. How can I help you?')">TEST VOICE</button>
+<div id="output">Awaiting your command...</div>
+<script>
+const output=document.getElementById("output");
+const status=document.getElementById("status");
+function speak(text){
+output.textContent=text;
+if(!("speechSynthesis" in window))return;
+speechSynthesis.cancel();
+let msg=new SpeechSynthesisUtterance(text);
+msg.lang=document.getElementById("lang").value;
+speechSynthesis.speak(msg);
+}
+function listen(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){
+status.textContent="Speech recognition unavailable";
+return;
+}
+let r=new SR();
+r.lang=document.getElementById("lang").value;
+r.onstart=()=>status.textContent="LISTENING...";
+r.onresult=e=>{
+let q=e.results[0][0].transcript;
+output.textContent="You: "+q;
+status.textContent="COMMAND RECEIVED";
+handle(q);
+};
+r.onerror=()=>status.textContent="MICROPHONE ERROR";
+r.onend=()=>{if(status.textContent==="LISTENING...")status.textContent="SYSTEM ONLINE"};
+r.start();
+}
+function handle(q){
+let s=q.toLowerCase();
+if(s.includes("hello")||s.includes("नमस्ते")){
+speak("Hello! I am JARVIS. How can I help you?");
+}else if(s.includes("time")){
+speak("The time is "+new Date().toLocaleTimeString());
+}else if(s.includes("date")){
+speak("Today is "+new Date().toLocaleDateString());
+}else{
+speak("I received your command: "+q+". Online AI connection will be added in the next stages.");
+}
+}
+</script>
+</body>
+</html>
