@@ -92,6 +92,20 @@ speak("Today is "+new Date().toLocaleDateString());
 }else{
 speak("I received your command: "+q+". Online AI connection will be added in the next stages.");
 }
+}async function askJarvis(question) {
+  const response = await fetch(
+    "https://jarvis-ai-brain.parthsakpal2309.workers.dev",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ question: question })
+    }
+  );
+
+  const data = await response.json();
+  return data.answer || "I could not understand that.";
 }
 </script>
 </body>
