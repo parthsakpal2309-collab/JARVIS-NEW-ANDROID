@@ -90,7 +90,6 @@ speak("The time is "+new Date().toLocaleTimeString());
 }else if(s.includes("date")){
 speak("Today is "+new Date().toLocaleDateString());
 }else{
-speak("}else{
 status.textContent="THINKING...";
 askJarvis(q).then(answer=>{
 output.textContent="JARVIS: "+answer;
@@ -99,8 +98,7 @@ speak(answer);
 status.textContent="CONNECTION ERROR";
 speak("Sorry, I cannot connect to my AI brain.");
 });
-}: "+q+". Online AI connection will be added in the next stages.");
-}
+}: "
 }async function askJarvis(question) {
   const response = await fetch(
     "https://jarvis-ai-brain.parthsakpal2309.workers.dev",
